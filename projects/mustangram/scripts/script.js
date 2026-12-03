@@ -2,7 +2,7 @@ import Popup from "./components/popup.js";
 import Card from "./components/card.js";
 import Section from "./components/secction.js";
 import FormValidator from "./components/FormValidator.js";
-import Api from "../utils/Api.js";
+import Api from "../utils/api.js";
 
 const api = new Api("https://6aec881ffc3b911e6fd54853.mockapi.io/api/v1");
 window.api = api;
