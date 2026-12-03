@@ -94,7 +94,7 @@ function showAppDialog(message, { confirm = false } = {}) {
 
 let data = [
   {
-    title: "Mustang 1965 Fastback",
+    title: "1965 Fastback",
     year: 1965,
     link: "https://images.mecum.com/image/upload/c_fill,f_auto,g_center,q_auto,w_1600,h_899/v1733415126/auctions/SC25/1136384/974914.jpg?",
     description:
@@ -105,7 +105,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Shelby GT350",
+    title: "Shelby GT350",
     year: 1965,
     link: "https://dealeraccelerate-all.s3.amazonaws.com/canepa/images/5/0/2/502/9122_65_shelby_gt350_01.jpg?AWSAccessKeyId=AKIAI7H25DZUWK7X4E3A&Signature=7vpx0vnkqxdE2qcfFqqxGwqHMD4%3D&Expires=2147385600",
     description:
@@ -116,7 +116,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Shelby GT500",
+    title: "Shelby GT500",
     year: 1967,
     link: "https://static1.topspeedimages.com/wordpress/wp-content/uploads/2023/09/1106516_11.jpeg",
     description:
@@ -127,7 +127,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Eleanor Tribute",
+    title: "Eleanor Tribute",
     year: 1967,
     link: "https://www.mustangspecs.com/wp-content/uploads/2023/10/Ford_Mustang_GT500_Eleanor-102-tiny-2048x0-1.jpg",
     description:
@@ -138,7 +138,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang California Special",
+    title: "California Special",
     year: 1968,
     link: "https://thumbor-production-auction.hemmings.com/239229/68-mustang-gtcs.jpg",
     description:
@@ -149,7 +149,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Boss 429",
+    title: "Boss 429",
     year: 1969,
     link: "https://www.mustangspecs.com/wp-content/uploads/2020/06/1969-Boss-429.jpg",
     description:
@@ -160,7 +160,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Mach 1",
+    title: "Mach 1",
     year: 1969,
     link: "https://www.beverlyhillscarclub.com/galleria_images/14878/14878_main_l.jpg",
     description:
@@ -171,7 +171,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Boss 302",
+    title: "Boss 302",
     year: 1970,
     link: "https://barnfinds.com/wp-content/uploads/2023/08/1969-Ford-Mustang-Boss-302-Photo-2-e1693258367890-630x390.jpg",
     description:
@@ -193,7 +193,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang King Cobra",
+    title: "King Cobra",
     year: 1978,
     link: "https://en.wheelz.me/wp-content/uploads/2024/04/Ford-Mustang-II-King-Cobra-1978-4.webp",
     description:
@@ -204,7 +204,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang SVO",
+    title: "SVO",
     year: 1986,
     link: "https://images.squarespace-cdn.com/content/v1/5a625406a9db094b68b99a98/1586081156579-ILMYNMB7FGC20HZG232J/1986-ford-mustang-svo-silver-metallic.jpg",
     description:
@@ -215,7 +215,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Fox Body",
+    title: "Fox Body",
     year: 1990,
     link: "https://static1.topspeedimages.com/wordpress/wp-content/uploads/2023/12/1993-svt-mustang-cobra-r.jpg",
     description:
@@ -226,7 +226,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang SVT Cobra",
+    title: "SVT Cobra",
     year: 1993,
     link: "https://cdn.dealeraccelerate.com/planet/1/114/8299/1920x1440/2000-ford-mustang-svt-cobra-r.jpg",
     description:
@@ -237,7 +237,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Cobra R",
+    title: "Cobra R",
     year: 1995,
     link: "https://www.groupe-patrick-launay.fr/wp-content/uploads/2024/09/Pourquoi-cette-Ford-Mustang-SVT-Cobra-R-1995-merite-une.jpg",
     description:
@@ -248,7 +248,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Bullitt",
+    title: "Bullitt",
     year: 2008,
     link: "https://bringatrailer.com/wp-content/uploads/2020/09/2008_ford_mustang_bullitt_1602049249eb5790dd25612008-Ford-Mustang-Bullitt-132.jpg",
     description:
@@ -259,7 +259,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Saleen S281",
+    title: "Saleen S281",
     year: 2005,
     link: "https://images.mecum.com/image/upload/c_fill,f_auto,g_center,q_auto,w_1600,h_899/v1710755773/auctions/HA24/1117250/272811.jpg?",
     description:
@@ -270,7 +270,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Roush Stage 3",
+    title: "Roush Stage 3",
     year: 2010,
     link: "https://bringatrailer.com/wp-content/uploads/2024/02/2010_ford_mustang-gt-coupe_img_3880-65888.jpg",
     description:
@@ -281,7 +281,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Shelby GT500 Super Snake",
+    title: "Shelby GT500 Super Snake",
     year: 2014,
     link: "https://i.bstr.es/highmotor/2012/09/shelby-gt500-super-snake_05.jpg",
     description:
@@ -303,7 +303,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Mach-E",
+    title: "Mach-E",
     year: 2023,
     link: "https://www.hdcarwallpapers.com/download/ford_mustang_mach_e_gt_performance_edition_nite_pony_package_2023_5k_4-3840x2160.jpg",
     description:
@@ -314,7 +314,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang Dark Horse",
+    title: "Dark Horse",
     year: 2024,
     link: "https://cdn.motor1.com/images/mgl/JOBkxE/s1/2024-ford-mustang-dark-horse-review.jpg",
     description:
@@ -325,7 +325,7 @@ let data = [
     saved: false,
   },
   {
-    title: "Mustang GTD",
+    title: "GTD",
     year: 2025,
     link: "https://cdn.hiconsumption.com/wp-content/uploads/2024/06/2025-Ford-Mustang-GTD-Performance-Pack-0-Hero.jpg",
     description:
@@ -508,7 +508,9 @@ function renderCard(personaje) {
         apiCardIds.delete(String(personaje.id));
       } catch (error) {
         console.warn("No se pudo eliminar la tarjeta en la API.", error);
-        await showAppDialog("No se pudo eliminar la tarjeta. Intenta de nuevo.");
+        await showAppDialog(
+          "No se pudo eliminar la tarjeta. Intenta de nuevo.",
+        );
         deleteBtn.disabled = false;
         return;
       }
@@ -721,9 +723,7 @@ if (formChar) {
     };
 
     const isEditing =
-      editingIndex !== null &&
-      editingIndex >= 0 &&
-      editingIndex < data.length;
+      editingIndex !== null && editingIndex >= 0 && editingIndex < data.length;
 
     try {
       if (isEditing) {
