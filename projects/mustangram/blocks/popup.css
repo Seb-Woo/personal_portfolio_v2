@@ -1,0 +1,252 @@
+.popup_user,
+.popup_card {
+  padding-top: 20px;
+  min-height: 280px;
+  max-height: calc(100vh - 40px);
+  position: fixed;
+  width: 680px;
+  max-width: calc(100% - 20px);
+  background-color: #c62828; /* rojo consistente */
+  color: #fff;
+  display: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999; /* sit on top of cards */
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  overflow: auto; /* allow internal scrolling if content exceeds max-height */
+  box-sizing: border-box;
+}
+
+/* Responsive: Mobile */
+@media (max-width: 767px) {
+  .popup_user,
+  .popup_card {
+    width: 100%;
+    max-width: calc(100% - 16px);
+    max-height: 90vh;
+    border-radius: 8px;
+    padding: 16px;
+  }
+}
+
+.popup_user.popup_open,
+.popup_card.popup_open {
+  display: flex;
+  align-items: flex-start;
+}
+
+.popup_container {
+  width: 100%;
+}
+
+.popup_tittle {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.popup_content {
+  width: 100%;
+}
+
+.popup_content {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.popup_preview {
+  flex: 0 0 220px;
+}
+
+.popup_form {
+  flex: 1 1 auto;
+}
+
+.popup_content .form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.popup_content .form input[type="text"],
+.popup_content .form input[type="url"],
+.popup_content .form textarea {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e6e6;
+  background: #ffffff; /* white input boxes */
+  color: #111;
+}
+
+.popup_content .form label {
+  font-size: 13px;
+  color: #ffecec;
+}
+
+.popup_container .form_button {
+  padding: 10px 12px;
+  background: #8b0000;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.popup_container .form_button:hover {
+  background: #7a0000;
+}
+
+.popup_container .form_button.active {
+  transform: translateY(0) scale(1);
+  transition:
+    transform 120ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+  background: #ffd166; /* amarillo visible */
+  color: #111;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.2),
+    0 1px 0 rgba(0, 0, 0, 0.06) inset;
+}
+
+.popup_close_user,
+.popup_close_card {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup_close_user:hover,
+.popup_close_card:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Preview styles inside popups */
+.preview_profile,
+.preview_card {
+  background: rgba(0, 0, 0, 0.12);
+  padding: 10px;
+  border-radius: 8px;
+  color: #fff;
+  margin-top: 12px;
+}
+.preview_profile .preview_name {
+  font-weight: 700;
+  font-size: 16px;
+}
+.preview_profile .preview_description {
+  font-size: 13px;
+  color: #ffecec;
+}
+.preview_profile .preview_image {
+  width: 160px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.preview_card .preview_card_image {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.preview_card .preview_card_image {
+  /* legacy: overridden above */
+}
+.preview_card .preview_card_title {
+  font-weight: 700;
+  margin-top: 8px;
+}
+.preview_card .preview_card_desc {
+  font-size: 13px;
+  color: #ffecec;
+}
+
+.preview_card .preview_card_year {
+  font-size: 13px;
+  color: #ffecec;
+  margin-top: 6px;
+}
+
+.app_dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 24px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: #242424;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.app_dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.app_dialog_form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.app_dialog_message {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.app_dialog_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.app_dialog_button {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.app_dialog_confirm {
+  color: #fff;
+  background: #c62828;
+}
+
+.app_dialog_cancel {
+  color: #222;
+  background: #e5e5e5;
+}
+
+.app_dialog_cancel[hidden] {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .popup_content {
+    flex-direction: column;
+  }
+  .popup_preview {
+    flex: none;
+    width: 100%;
+  }
+}

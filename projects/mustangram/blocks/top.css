@@ -1,0 +1,134 @@
+.top {
+  background-color: #2f2f2f;
+  border-radius: 12px;
+  padding: 16px;
+  color: #fff;
+}
+
+.top_container {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.top_image {
+  width: 100%;
+  max-width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.top-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.profile_name {
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.profile_description {
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  margin: 0;
+  color: #d0d0d0;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.top-middle {
+  display: none;
+}
+
+.top-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.top .user_info_edit,
+.top .top_button > button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #c62828;
+  color: #fff;
+  font-weight: 600;
+  transition: background 200ms ease;
+}
+
+.top .user_info_edit {
+  margin-top: 8px;
+  background: #c62828;
+}
+
+.top .user_info_edit:hover,
+.top .top_button > button:hover {
+  background: #a01c1c;
+}
+
+.top .top_button > button {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+@media (min-width: 768px) {
+  .top_container {
+    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .top_image {
+    width: 100%;
+    max-width: 220px;
+    height: 150px;
+  }
+
+  .top-left {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .top {
+    padding: 12px;
+  }
+
+  .top_container {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .top_image {
+    width: 100%;
+    max-width: none;
+    height: 180px;
+  }
+
+  .top-left {
+    width: 100%;
+  }
+
+  .top-right {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+
+  .top .user_info_edit,
+  .top .top_button > button {
+    padding: 10px 16px;
+    width: 100%;
+    font-size: 14px;
+  }
+}
