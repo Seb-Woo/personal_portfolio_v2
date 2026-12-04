@@ -1,8 +1,19 @@
 .top {
-  background-color: #2f2f2f;
+  background:
+    linear-gradient(120deg, rgba(153, 27, 27, 0.18), transparent 58%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.018) 0,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    linear-gradient(135deg, #111 0%, #1b1012 58%, #350b10 100%);
+  border: 1px solid rgba(153, 27, 27, 0.4);
   border-radius: 12px;
   padding: 16px;
   color: #fff;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
 }
 
 .top_container {
@@ -32,6 +43,7 @@
 }
 
 .profile_name {
+  font-family: "Outfit", Arial, sans-serif;
   font-size: clamp(1.2rem, 2vw, 2rem);
   margin: 0;
   font-weight: 700;
@@ -45,6 +57,39 @@
   color: #d0d0d0;
   line-height: 1.4;
   word-break: break-word;
+}
+
+.profile_stats {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 22px);
+  margin-top: 8px;
+}
+
+.profile_stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile_stat_value {
+  color: #fff;
+  font-family: "Outfit", Arial, sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.profile_stat_label {
+  color: #c4bfc0;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.profile_stats_divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .top-middle {
@@ -63,7 +108,7 @@
   border-radius: 8px;
   border: none;
   cursor: pointer;
-  background: #c62828;
+  background: #991b1b;
   color: #fff;
   font-weight: 600;
   transition: background 200ms ease;
@@ -76,7 +121,7 @@
 
 .top .user_info_edit:hover,
 .top .top_button > button:hover {
-  background: #a01c1c;
+  background: #b91c1c;
 }
 
 .top .top_button > button {
@@ -118,6 +163,16 @@
 
   .top-left {
     width: 100%;
+  }
+
+  .profile_stats {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .profile_stat_label {
+    font-size: 0.68rem;
   }
 
   .top-right {

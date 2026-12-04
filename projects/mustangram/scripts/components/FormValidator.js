@@ -1,5 +1,5 @@
 class FormValidator {
-  constructor(formSelector) {
+  constructor(formSelector, validationMessages = {}) {
     this._form = document.querySelector(formSelector);
     if (!this._form) {
       throw new Error(`No se encontró el formulario "${formSelector}".`);
@@ -7,6 +7,7 @@ class FormValidator {
 
     this._inputs = Array.from(this._form.querySelectorAll("input, textarea"));
     this._inputErrors = new Map();
+    this._validationMessages = validationMessages;
 
     this._inputs.forEach((input) => {
       const errorElement = document.createElement("span");
@@ -53,9 +54,16 @@ class FormValidator {
 
   _checkInputValidity(input) {
     const isRequiredAndEmpty = input.required && !input.value.trim();
-    input.setCustomValidity(
-      isRequiredAndEmpty ? "Este campo es obligatorio." : "",
-    );
+    let validationMessage = isRequiredAndEmpty
+      ? "Este campo es obligatorio."
+      : "";
+
+    if (!validationMessage && input.validity.rangeOverflow) {
+      validationMessage =
+        this._validationMessages[input.id]?.(input) || "";
+    }
+
+    input.setCustomValidity(validationMessage);
 
     const isValid = input.validity.valid;
     const errorElement = this._inputErrors.get(input);

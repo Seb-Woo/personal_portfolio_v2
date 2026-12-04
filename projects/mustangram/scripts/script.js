@@ -21,6 +21,9 @@ const formButtonUser = document.querySelector("#form_button-user");
 const formButtonCard = document.querySelector("#form_button-card");
 const userInfoName = document.querySelector(".profile_name");
 const userInfoDescription = document.querySelector(".profile_description");
+const profileModelsCount = document.querySelector("#profile_models_count");
+const profileLikesCount = document.querySelector("#profile_likes_count");
+const profileYearRange = document.querySelector("#profile_year_range");
 
 // ======= FORMULARIOS Y PREVIEW =======
 const formProfile = document.querySelector("#form-profile");
@@ -37,17 +40,30 @@ const previewProfileDescription = document.querySelector(
   "#preview_profile_description",
 );
 
+const maxCardYear = new Date().getFullYear() + 2;
 const formChar = document.querySelector("#form-player");
-const cardFormValidator = new FormValidator("#form-player");
+const cardFormValidator = new FormValidator("#form-player", {
+  card_year_input: (input) =>
+    `El año debe ser menor, actual o mayor que ${input.max} como maximo`,
+});
 cardFormValidator.setEventListeners();
 const cardTitleInput = document.querySelector("#card_title_input");
 const cardImageInput = document.querySelector("#card_image_input");
 const cardDescriptionInput = document.querySelector("#card_description_input");
 const cardYearInput = document.querySelector("#card_year_input");
+if (cardYearInput) cardYearInput.max = String(maxCardYear);
 const previewCardImage = document.querySelector("#preview_card_image");
 const previewCardTitle = document.querySelector("#preview_card_title");
 const previewCardDesc = document.querySelector("#preview_card_desc");
 const previewCardYear = document.querySelector("#preview_card_year");
+const previewCardLikes = document.querySelector("#preview_card_likes");
+const previewCardComments = document.querySelector("#preview_card_comments");
+const previewCardLikeButton = document.querySelector(
+  "#preview_card .like_btn",
+);
+const previewCardSaveButton = document.querySelector(
+  "#preview_card .save_btn",
+);
 const cardDetail = document.querySelector("#card-detail");
 const cardDetailImage = document.querySelector("#card-detail-image");
 const cardDetailTitle = document.querySelector("#card-detail-title");
@@ -406,6 +422,24 @@ function extractYear(item) {
   return m ? Number(m[0]) : 0;
 }
 
+function updateProfileStats() {
+  const years = data.map(extractYear).filter((year) => year > 0);
+  const totalLikes = data.reduce((total, item) => {
+    const likes = Number(item.likes);
+    return total + (Number.isFinite(likes) ? likes : 0);
+  }, 0);
+
+  if (profileModelsCount)
+    profileModelsCount.textContent = data.length.toLocaleString("es-MX");
+  if (profileLikesCount)
+    profileLikesCount.textContent = totalLikes.toLocaleString("es-MX");
+  if (profileYearRange) {
+    profileYearRange.textContent = years.length
+      ? `${Math.min(...years)}–${Math.max(...years)}`
+      : "—";
+  }
+}
+
 function getCardDescription(item) {
   const description = String(item.description || "");
   const year = extractYear(item);
@@ -482,6 +516,7 @@ function renderCard(personaje) {
       likeBtn.classList.remove("active");
     }
     likeCountSpan.textContent = personaje.likes;
+    updateProfileStats();
   });
 
   commentBtn.addEventListener("click", () => {
@@ -544,6 +579,18 @@ function renderCard(personaje) {
         previewCardImage.src = personaje.link || "./images/chasis.png";
       if (previewCardYear)
         previewCardYear.textContent = personaje.year || "Año";
+      if (previewCardLikes)
+        previewCardLikes.textContent = personaje.likes ?? 0;
+      if (previewCardComments)
+        previewCardComments.textContent = personaje.comments ?? 0;
+      previewCardLikeButton?.classList.toggle(
+        "active",
+        Boolean(personaje.liked),
+      );
+      previewCardSaveButton?.classList.toggle(
+        "active",
+        Boolean(personaje.saved),
+      );
 
       cardFormValidator.reset();
       popupCard.classList.add("popup_open");
@@ -579,6 +626,7 @@ function renderCards() {
 
   container.className = `card_container ${layoutMode}`;
   cardSection.renderItems(filtered);
+  updateProfileStats();
 }
 
 // ======= CARGA INICIAL =======
@@ -620,6 +668,10 @@ cardInfoEdit.addEventListener("click", () => {
   if (previewCardDesc) previewCardDesc.textContent = "Descripcion";
   if (previewCardImage) previewCardImage.src = "./images/chasis.png";
   if (previewCardYear) previewCardYear.textContent = "Año";
+  if (previewCardLikes) previewCardLikes.textContent = "0";
+  if (previewCardComments) previewCardComments.textContent = "0";
+  previewCardLikeButton?.classList.remove("active");
+  previewCardSaveButton?.classList.remove("active");
   cardFormValidator.reset();
   popupCard.classList.toggle("popup_open");
   console.log("ola");

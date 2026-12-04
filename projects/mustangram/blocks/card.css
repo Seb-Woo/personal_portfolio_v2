@@ -113,6 +113,7 @@
 }
 
 .card_title {
+  font-family: "Outfit", Arial, sans-serif;
   font-size: clamp(1.05rem, 1.7vw, 1.5rem);
   line-height: 1.25;
   display: -webkit-box;
@@ -132,6 +133,7 @@
 }
 
 .card_year {
+  border: 1px solid rgba(248, 113, 113, 0.3);
   position: absolute;
   left: 12px;
   bottom: 12px;
@@ -139,8 +141,10 @@
   margin: 0;
   padding: 6px 10px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: rgba(153, 27, 27, 0.28);
+  color: #ffe4e6;
+  font-family: "Outfit", Arial, sans-serif;
+  font-weight: 600;
   font-size: clamp(0.8rem, 1.2vw, 0.9rem);
 }
 
@@ -327,8 +331,11 @@
   margin: 0 0 14px;
   padding: 5px 10px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #f2f2f2;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  background: rgba(153, 27, 27, 0.28);
+  color: #ffe4e6;
+  font-family: "Outfit", Arial, sans-serif;
+  font-weight: 600;
 }
 
 .card_detail_description {

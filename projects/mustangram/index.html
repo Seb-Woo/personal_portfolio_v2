@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mustagram</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./pages/index.css" />
   </head>
   <body>
@@ -24,6 +30,28 @@
           <div class="top-left">
             <h2 class="profile_name">Sebastian Woo Ramirez</h2>
             <h3 class="profile_description">Creador de esta pagina</h3>
+            <div class="profile_stats" aria-label="Estadísticas del perfil">
+              <div class="profile_stat">
+                <span class="profile_stat_value" id="profile_models_count"
+                  >0</span
+                >
+                <span class="profile_stat_label">Modelos</span>
+              </div>
+              <span class="profile_stats_divider" aria-hidden="true"></span>
+              <div class="profile_stat">
+                <span class="profile_stat_value" id="profile_likes_count"
+                  >0</span
+                >
+                <span class="profile_stat_label">Likes totales</span>
+              </div>
+              <span class="profile_stats_divider" aria-hidden="true"></span>
+              <div class="profile_stat">
+                <span class="profile_stat_value" id="profile_year_range"
+                  >—</span
+                >
+                <span class="profile_stat_label">Años cubiertos</span>
+              </div>
+            </div>
             <button class="user_info_edit">Editar Perfil</button>
           </div>
           <div class="top-middle"></div>
@@ -87,7 +115,9 @@
                   required
                 />
 
-                <button class="form_button" id="form_button-user">Save</button>
+                <button class="form_button" id="form_button-user">
+                  Guardar
+                </button>
               </form>
             </div>
           </div>
@@ -98,21 +128,64 @@
             <button class="popup_close_card">X</button>
             <div class="popup_content">
               <div class="popup_preview">
-                <div class="preview_card" id="preview_card">
-                  <img
-                    src="./images/chasis.png"
-                    alt="preview"
-                    class="preview_card_image"
-                    id="preview_card_image"
-                  />
-                  <div class="preview_card_title" id="preview_card_title">
-                    Titulo
+                <div class="card preview_card" id="preview_card">
+                  <div class="card_image_wrap">
+                    <img
+                      src="./images/chasis.png"
+                      alt="preview"
+                      class="card_image"
+                      id="preview_card_image"
+                    />
                   </div>
-                  <div class="preview_card_desc" id="preview_card_desc">
-                    Descripcion
+                  <div class="card_text">
+                    <h2 class="card_title" id="preview_card_title">Titulo</h2>
+                    <p class="card_description" id="preview_card_desc">
+                      Descripcion
+                    </p>
+                    <p class="card_year" id="preview_card_year">Año</p>
                   </div>
-                  <div class="preview_card_year" id="preview_card_year">
-                    Año
+                  <div class="card_actions" aria-hidden="true">
+                    <span class="card_btn like_btn">
+                      <span class="icon">
+                        <svg viewBox="0 0 24 24" width="16" height="16">
+                          <path
+                            d="M12 21s-7-4.35-9-7.17C0.86 10.8 3.2 6 7.5 6c2.04 0 3.5 1.35 4.5 2.5 1-1.15 2.46-2.5 4.5-2.5C20.8 6 23.14 10.8 21 13.83 19 16.65 12 21 12 21z"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span class="count" id="preview_card_likes">0</span>
+                    </span>
+                    <span class="card_btn comment_btn">
+                      <span class="icon">
+                        <svg viewBox="0 0 24 24" width="16" height="16">
+                          <path
+                            d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span class="count" id="preview_card_comments">0</span>
+                    </span>
+                    <span class="card_btn save_btn">
+                      <span class="icon">
+                        <svg viewBox="0 0 24 24" width="16" height="16">
+                          <path
+                            d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </span>
                   </div>
                 </div>
               </div>
@@ -154,11 +227,12 @@
                   class="form_card__input"
                   name="year"
                   min="1800"
-                  max="2099"
                   placeholder="1965"
                 />
 
-                <button class="form_button" id="form_button-card">Save</button>
+                <button class="form_button" id="form_button-card">
+                  Guardar
+                </button>
               </form>
             </div>
           </div>

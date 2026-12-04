@@ -6,7 +6,7 @@
   position: fixed;
   width: 680px;
   max-width: calc(100% - 20px);
-  background-color: #c62828; /* rojo consistente */
+  background-color: #18181b;
   color: #fff;
   display: none;
   top: 50%;
@@ -16,8 +16,8 @@
   border-radius: 12px;
   padding: 20px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(0, 0, 0, 0.18);
-  overflow: auto; /* allow internal scrolling if content exceeds max-height */
+  border: 1px solid #991b1b;
+  overflow: auto;
   box-sizing: border-box;
 }
 
@@ -73,24 +73,35 @@
   gap: 10px;
 }
 
-.popup_content .form input[type="text"],
-.popup_content .form input[type="url"],
+.popup_content .form input:not([type="submit"]),
 .popup_content .form textarea {
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid #e6e6e6;
-  background: #ffffff; /* white input boxes */
-  color: #111;
+  border: 1px solid #3f3f46;
+  background: #27272a;
+  color: #fff;
+}
+
+.popup_content .form input::placeholder,
+.popup_content .form textarea::placeholder {
+  color: #a1a1aa;
+}
+
+.popup_content .form input:focus,
+.popup_content .form textarea:focus {
+  outline: none;
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.2);
 }
 
 .popup_content .form label {
   font-size: 13px;
-  color: #ffecec;
+  color: #d4d4d8;
 }
 
 .popup_container .form_button {
   padding: 10px 12px;
-  background: #8b0000;
+  background: #991b1b;
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -99,7 +110,7 @@
 }
 
 .popup_container .form_button:hover {
-  background: #7a0000;
+  background: #b91c1c;
 }
 
 .popup_container .form_button.active {
@@ -108,8 +119,8 @@
     transform 120ms ease,
     background 180ms ease,
     box-shadow 180ms ease;
-  background: #ffd166; /* amarillo visible */
-  color: #111;
+  background: #b91c1c;
+  color: #fff;
   box-shadow:
     0 10px 24px rgba(0, 0, 0, 0.2),
     0 1px 0 rgba(0, 0, 0, 0.06) inset;
@@ -137,9 +148,8 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
-/* Preview styles inside popups */
-.preview_profile,
-.preview_card {
+/* Profile preview styles inside popups */
+.preview_profile {
   background: rgba(0, 0, 0, 0.12);
   padding: 10px;
   border-radius: 8px;
@@ -162,29 +172,10 @@
   display: block;
 }
 
-.preview_card .preview_card_image {
-  width: 100%;
-  height: 120px;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.preview_card .preview_card_image {
-  /* legacy: overridden above */
-}
-.preview_card .preview_card_title {
-  font-weight: 700;
-  margin-top: 8px;
-}
-.preview_card .preview_card_desc {
-  font-size: 13px;
-  color: #ffecec;
-}
-
-.preview_card .preview_card_year {
-  font-size: 13px;
-  color: #ffecec;
-  margin-top: 6px;
+.popup_preview .preview_card {
+  height: 390px;
+  margin-top: 12px;
+  pointer-events: none;
 }
 
 .app_dialog {
